@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@1,600&family=DM+Mono:wght@400;500&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, rgba(0,0,0,.08) 2px 5px),
+      #123326;
+    font-family: 'Cormorant Garamond', serif;
+    color: #f3ead7;
+  }
+  /* grano */
+  body::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* marco tipo tira de película */
+  .film {
+    position: absolute; left: 110px; top: 95px; width: 860px; height: 1160px;
+    background: #f1e7d2; border-radius: 6px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.3);
+  }
+  .holes { position: absolute; top: 34px; bottom: 34px; width: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+  .holes.l { left: 18px; } .holes.r { right: 18px; }
+  .holes span { display: block; width: 34px; height: 24px; border-radius: 5px; background: #123326; box-shadow: inset 0 2px 3px rgba(0,0,0,.5); }
+
+  .frame {
+    position: absolute; left: 76px; right: 76px; top: 46px; bottom: 46px;
+    background:
+      radial-gradient(ellipse at 50% 30%, #1c4a37 0%, #12342a 55%, #0c241c 100%);
+    border-radius: 3px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 70px 60px 0;
+  }
+  .frame::before { /* filete dorado interior */
+    content: ""; position: absolute; inset: 18px; border: 1.5px solid rgba(214,178,106,.55); border-radius: 2px; pointer-events: none;
+  }
+
+  .logo { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 54px; letter-spacing: 18px; padding-left: 18px; color: #f3ead7; }
+  .sub  { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 9px; padding-left: 9px; color: #d6b26a; margin-top: 6px; }
+
+  .slate {
+    margin-top: 44px; display: flex; gap: 0; border: 1.5px solid rgba(214,178,106,.7); border-radius: 3px;
+    font-family: 'DM Mono', monospace; font-size: 17px; letter-spacing: 3px; color: #e9d29b;
+  }
+  .slate div { padding: 9px 20px; }
+  .slate div + div { border-left: 1.5px solid rgba(214,178,106,.7); }
+
+  .script {
+    font-family: 'Pinyon Script', cursive; font-size: 158px; line-height: .86; margin-top: 40px; padding: 0 40px 10px;
+    background: linear-gradient(170deg, #fff6dc 0%, #f0d48f 30%, #c99a45 55%, #fbe7b0 75%, #b8862f 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(240,205,130,.35)) drop-shadow(0 3px 2px rgba(0,0,0,.4));
+  }
+  .script .l2 { display: block; margin-left: 60px; }
+  .year {
+    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 40px; color: #f3ead7;
+    margin-top: 10px;
+  }
+  .year b { color: #e9c77e; font-weight: 600; }
+
+  .rule { width: 120px; height: 1.5px; background: linear-gradient(90deg, transparent, #d6b26a, transparent); margin: 46px auto 40px; }
+
+  .lead { font-size: 33px; font-weight: 600; color: #f3ead7; line-height: 1.15; }
+  .lead em { color: #e9c77e; }
+  .body { font-size: 27px; line-height: 1.38; color: #e6dcc6; margin-top: 22px; max-width: 560px; }
+  .body em { color: #f3ead7; font-weight: 500; }
+
+  .sign { position: absolute; bottom: 50px; left: 0; right: 0; font-size: 26px; font-style: italic; color: #e6dcc6; }
+  .sign b { font-family: 'Montserrat', sans-serif; font-style: normal; font-weight: 700; letter-spacing: 6px; font-size: 21px; color: #f3ead7; margin-left: 6px; }
+
+  .spark { position: absolute; width: var(--s); height: var(--s); }
+  .spark::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle, #fff8e1 0 8%, transparent 9%),
+                linear-gradient(90deg, transparent 46%, #fff3cf 50%, transparent 54%),
+                linear-gradient(0deg, transparent 46%, #fff3cf 50%, transparent 54%);
+    clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+    filter: drop-shadow(0 0 6px rgba(255,230,160,.9));
+  }
+</style>
+</head>
+<body>
+  <div class="film">
+    <div class="holes l"></div><div class="holes r"></div>
+    <div class="frame" id="frame">
+      <div class="logo">ALBO</div>
+      <div class="sub">STUDIO</div>
+
+      <div class="slate"><div>ESCENA 2026</div><div>TOMA FINAL</div><div>✦ CORTE</div></div>
+
+      <div class="script">¡Felices<span class="l2">Fiestas!</span></div>
+      <div class="year">&amp; un <b>2027</b> de grandes historias</div>
+
+      <div class="rule"></div>
+
+      <div class="lead">Gracias por <em>confiarnos tu historia.</em></div>
+      <div class="body">Fue un honor crear contigo este 2026. Que el próximo año nos encuentre <em>grabando, diseñando y creciendo juntos.</em></div>
+
+      <div class="sign">Con cariño, <b>EQUIPO ALBO</b></div>
+    </div>
+  </div>
+
+<script>
+  // perforaciones de la película
+  document.querySelectorAll('.holes').forEach(h => { for (let i = 0; i < 22; i++) h.appendChild(document.createElement('span')); });
+  // destellos (posiciones fijas para que el render sea siempre igual)
+  const f = document.getElementById('frame');
+  [[110,300,34],[600,280,22],[625,420,40],[80,520,18],[560,560,26],[70,880,16],[300,250,12],[610,900,12],[40,180,12],[650,190,14]]
+    .forEach(([x,y,s]) => { const d = document.createElement('div'); d.className='spark'; d.style.cssText=`left:${x}px;top:${y}px;--s:${s}px`; f.appendChild(d); });
+</script>
+</body>
+</html>
