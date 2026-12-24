@@ -2,119 +2,124 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@1,600&family=DM+Mono:wght@400;500&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1350px; }
   body {
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; color: #fff; font-family: 'Outfit', sans-serif;
     background:
-      radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, rgba(0,0,0,.08) 2px 5px),
-      #123326;
-    font-family: 'Cormorant Garamond', serif;
-    color: #f3ead7;
+      radial-gradient(ellipse 70% 55% at 85% 100%, rgba(20,70,255,.55), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 5% 0%, rgba(20,70,255,.35), transparent 70%),
+      #02040d;
   }
-  /* grano */
-  body::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
+  svg.bg { position: absolute; inset: 0; }
+  .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
 
-  /* marco tipo tira de película */
-  .film {
-    position: absolute; left: 110px; top: 95px; width: 860px; height: 1160px;
-    background: #f1e7d2; border-radius: 6px;
-    box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.3);
-  }
-  .holes { position: absolute; top: 34px; bottom: 34px; width: 34px; display: flex; flex-direction: column; justify-content: space-between; }
-  .holes.l { left: 18px; } .holes.r { right: 18px; }
-  .holes span { display: block; width: 34px; height: 24px; border-radius: 5px; background: #123326; box-shadow: inset 0 2px 3px rgba(0,0,0,.5); }
-
-  .frame {
-    position: absolute; left: 76px; right: 76px; top: 46px; bottom: 46px;
-    background:
-      radial-gradient(ellipse at 50% 30%, #1c4a37 0%, #12342a 55%, #0c241c 100%);
-    border-radius: 3px; overflow: hidden;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: 70px 60px 0;
-  }
-  .frame::before { /* filete dorado interior */
-    content: ""; position: absolute; inset: 18px; border: 1.5px solid rgba(214,178,106,.55); border-radius: 2px; pointer-events: none;
-  }
-
-  .logo { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 54px; letter-spacing: 18px; padding-left: 18px; color: #f3ead7; }
-  .sub  { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 9px; padding-left: 9px; color: #d6b26a; margin-top: 6px; }
-
-  .slate {
-    margin-top: 44px; display: flex; gap: 0; border: 1.5px solid rgba(214,178,106,.7); border-radius: 3px;
-    font-family: 'DM Mono', monospace; font-size: 17px; letter-spacing: 3px; color: #e9d29b;
-  }
-  .slate div { padding: 9px 20px; }
-  .slate div + div { border-left: 1.5px solid rgba(214,178,106,.7); }
+  .logo { width: 320px; margin-top: 92px; filter: drop-shadow(0 0 18px rgba(120,160,255,.35)); }
 
   .script {
-    font-family: 'Pinyon Script', cursive; font-size: 158px; line-height: .86; margin-top: 40px; padding: 0 40px 10px;
-    background: linear-gradient(170deg, #fff6dc 0%, #f0d48f 30%, #c99a45 55%, #fbe7b0 75%, #b8862f 100%);
+    font-family: 'Pinyon Script', cursive; font-size: 166px; line-height: .86; margin-top: 84px; padding: 0 40px 12px;
+    background: linear-gradient(175deg, #ffffff 0%, #ffffff 45%, #a9c4ff 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 14px rgba(240,205,130,.35)) drop-shadow(0 3px 2px rgba(0,0,0,.4));
+    filter: drop-shadow(0 0 22px rgba(60,120,255,.75)) drop-shadow(0 0 4px rgba(150,190,255,.6));
   }
-  .script .l2 { display: block; margin-left: 60px; }
-  .year {
-    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 40px; color: #f3ead7;
-    margin-top: 10px;
-  }
-  .year b { color: #e9c77e; font-weight: 600; }
+  .script .l2 { display: block; margin-left: 70px; }
 
-  .rule { width: 120px; height: 1.5px; background: linear-gradient(90deg, transparent, #d6b26a, transparent); margin: 46px auto 40px; }
+  .tag { font-size: 38px; font-weight: 300; letter-spacing: .5px; margin-top: 12px; color: #e8eeff; }
+  .tag b { font-weight: 600; color: #6f9bff; text-shadow: 0 0 18px rgba(60,120,255,.9); }
 
-  .lead { font-size: 33px; font-weight: 600; color: #f3ead7; line-height: 1.15; }
-  .lead em { color: #e9c77e; }
-  .body { font-size: 27px; line-height: 1.38; color: #e6dcc6; margin-top: 22px; max-width: 560px; }
-  .body em { color: #f3ead7; font-weight: 500; }
+  .chart { position: relative; width: 860px; height: 250px; margin-top: 56px; overflow: visible; }
 
-  .sign { position: absolute; bottom: 50px; left: 0; right: 0; font-size: 26px; font-style: italic; color: #e6dcc6; }
-  .sign b { font-family: 'Montserrat', sans-serif; font-style: normal; font-weight: 700; letter-spacing: 6px; font-size: 21px; color: #f3ead7; margin-left: 6px; }
+  .lead { font-size: 34px; font-weight: 500; margin-top: 48px; }
+  .lead em { font-style: normal; color: #6f9bff; text-shadow: 0 0 16px rgba(60,120,255,.7); }
+  .body { font-size: 26px; font-weight: 300; line-height: 1.45; color: #c9d4f2; margin-top: 14px; max-width: 700px; }
 
-  .spark { position: absolute; width: var(--s); height: var(--s); }
-  .spark::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(circle, #fff8e1 0 8%, transparent 9%),
-                linear-gradient(90deg, transparent 46%, #fff3cf 50%, transparent 54%),
-                linear-gradient(0deg, transparent 46%, #fff3cf 50%, transparent 54%);
-    clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
-    filter: drop-shadow(0 0 6px rgba(255,230,160,.9));
-  }
+  .sign { position: absolute; bottom: 66px; left: 0; right: 0; font-size: 24px; font-weight: 300; color: #c9d4f2; }
+  .sign b { font-weight: 600; letter-spacing: 6px; color: #fff; margin-left: 8px; }
 </style>
 </head>
 <body>
-  <div class="film">
-    <div class="holes l"></div><div class="holes r"></div>
-    <div class="frame" id="frame">
-      <div class="logo">ALBO</div>
-      <div class="sub">STUDIO</div>
+  <!-- arcos de luz de la marca, copos de nieve y partículas -->
+  <svg class="bg" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="arc1" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#1e5bff" stop-opacity="0"/><stop offset=".45" stop-color="#3d7bff"/><stop offset="1" stop-color="#1e5bff" stop-opacity="0"/>
+      </linearGradient>
+      <!-- copo de nieve -->
+      <g id="flake" stroke="#bcd0ff" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <g id="arm"><line x1="0" y1="0" x2="0" y2="-30"/><line x1="0" y1="-18" x2="-8" y2="-25"/><line x1="0" y1="-18" x2="8" y2="-25"/><line x1="0" y1="-9" x2="-5" y2="-14"/><line x1="0" y1="-9" x2="5" y2="-14"/></g>
+        <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      </g>
+    </defs>
+    <path d="M -40 520 Q 260 120 720 -40" fill="none" stroke="url(#arc1)" stroke-width="3" filter="url(#glow)"/>
+    <path d="M 1120 940 Q 900 1300 300 1400" fill="none" stroke="url(#arc1)" stroke-width="3" filter="url(#glow)"/>
+    <g filter="url(#soft)">
+      <use href="#flake" transform="translate(130 330) scale(1.1)" opacity=".55"/>
+      <use href="#flake" transform="translate(965 250) scale(.8)" opacity=".45"/>
+      <use href="#flake" transform="translate(70 760) scale(.6)" opacity=".35"/>
+      <use href="#flake" transform="translate(1000 640) scale(.65)" opacity=".4"/>
+      <use href="#flake" transform="translate(110 1180) scale(.9)" opacity=".4"/>
+      <use href="#flake" transform="translate(940 1150) scale(.55)" opacity=".35"/>
+    </g>
+    <g id="dots" fill="#cfe0ff"></g>
+  </svg>
 
-      <div class="slate"><div>ESCENA 2026</div><div>TOMA FINAL</div><div>✦ CORTE</div></div>
+  <div class="wrap">
+    <img class="logo" src="logo-albo.png" alt="ALBO Growth Partner">
 
-      <div class="script">¡Felices<span class="l2">Fiestas!</span></div>
-      <div class="year">&amp; un <b>2027</b> de grandes historias</div>
+    <div class="script">¡Felices<span class="l2">Fiestas!</span></div>
+    <div class="tag">&amp; un <b>2027</b> para seguir creciendo</div>
 
-      <div class="rule"></div>
+    <!-- línea de crecimiento que termina en estrella navideña -->
+    <svg class="chart" viewBox="0 0 860 250">
+      <defs>
+        <linearGradient id="line" x1="0" x2="1">
+          <stop offset="0" stop-color="#1e5bff" stop-opacity="0"/><stop offset=".35" stop-color="#2f6dff"/><stop offset="1" stop-color="#9fc0ff"/>
+        </linearGradient>
+        <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f6dff" stop-opacity=".28"/><stop offset="1" stop-color="#2f6dff" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="g2" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="halo"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".9"/><stop offset=".3" stop-color="#3d7bff" stop-opacity=".45"/><stop offset="1" stop-color="#1e5bff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <linearGradient id="fadeX" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="m"><rect x="0" y="0" width="712" height="250" fill="url(#fadeX)"/></mask>
+      <path d="M 0 230 C 120 225 190 200 260 185 S 390 160 450 130 S 590 70 700 52 L 712 52 L 712 250 L 0 250 Z" fill="url(#area)" mask="url(#m)"/>
+      <path d="M 0 230 C 120 225 190 200 260 185 S 390 160 450 130 S 590 70 700 52" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round" filter="url(#g2)"/>
+      <circle cx="260" cy="185" r="7" fill="#02040d" stroke="#5d8dff" stroke-width="3"/>
+      <circle cx="450" cy="130" r="9" fill="#5d8dff" filter="url(#g2)"/>
+      <text x="450" y="178" fill="#a9bde8" font-family="Outfit" font-size="22" font-weight="500" text-anchor="middle" letter-spacing="3">2026</text>
+      <circle cx="712" cy="48" r="90" fill="url(#halo)"/>
+      <path d="M712 0 L722 38 L760 48 L722 58 L712 96 L702 58 L664 48 L702 38 Z" fill="#ffffff" filter="url(#g2)"/>
+      <text x="800" y="58" fill="#ffffff" font-family="Outfit" font-size="30" font-weight="600" text-anchor="middle" letter-spacing="3">2027</text>
+    </svg>
 
-      <div class="lead">Gracias por <em>confiarnos tu historia.</em></div>
-      <div class="body">Fue un honor crear contigo este 2026. Que el próximo año nos encuentre <em>grabando, diseñando y creciendo juntos.</em></div>
+    <div class="lead">Gracias por dejarnos ser <em>parte de tu crecimiento.</em></div>
+    <div class="body">Fue un honor trabajar contigo este 2026. Que el próximo año nos encuentre logrando metas aún más grandes, juntos.</div>
 
-      <div class="sign">Con cariño, <b>EQUIPO ALBO</b></div>
-    </div>
+    <div class="sign">Con cariño, <b>EQUIPO ALBO</b></div>
   </div>
 
 <script>
-  // perforaciones de la película
-  document.querySelectorAll('.holes').forEach(h => { for (let i = 0; i < 22; i++) h.appendChild(document.createElement('span')); });
-  // destellos (posiciones fijas para que el render sea siempre igual)
-  const f = document.getElementById('frame');
-  [[110,300,34],[600,280,22],[625,420,40],[80,520,18],[560,560,26],[70,880,16],[300,250,12],[610,900,12],[40,180,12],[650,190,14]]
-    .forEach(([x,y,s]) => { const d = document.createElement('div'); d.className='spark'; d.style.cssText=`left:${x}px;top:${y}px;--s:${s}px`; f.appendChild(d); });
+  // partículas tipo nieve, con posiciones fijas para que el render sea siempre igual
+  let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const g = document.getElementById('dots');
+  for (let i = 0; i < 140; i++) {
+    const x = r() * 1080, y = r() * 1350, rad = 0.6 + r() * 2, op = 0.15 + r() * 0.5;
+    if (x > 170 && x < 910 && y > 80 && y < 1120) continue;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', rad.toFixed(2)); c.setAttribute('opacity', op.toFixed(2));
+    g.appendChild(c);
+  }
 </script>
 </body>
 </html>
