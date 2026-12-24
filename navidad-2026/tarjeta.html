@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1350px; }
@@ -16,27 +16,28 @@
   svg.bg { position: absolute; inset: 0; }
   .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
 
-  .logo { width: 320px; margin-top: 92px; filter: drop-shadow(0 0 18px rgba(120,160,255,.35)); }
+  .kicker { margin-top: 128px; font-size: 22px; font-weight: 500; letter-spacing: 12px; padding-left: 12px; color: #7fa6ff; }
+  .kicker span { color: #fff; margin: 0 14px; }
 
-  .script {
-    font-family: 'Pinyon Script', cursive; font-size: 166px; line-height: .86; margin-top: 84px; padding: 0 40px 12px;
-    background: linear-gradient(175deg, #ffffff 0%, #ffffff 45%, #a9c4ff 100%);
+  .title {
+    font-weight: 600; font-size: 150px; line-height: .98; letter-spacing: -4px; margin-top: 26px; padding: 0 30px 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 50%, #9dbcff 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 22px rgba(60,120,255,.75)) drop-shadow(0 0 4px rgba(150,190,255,.6));
+    filter: drop-shadow(0 0 26px rgba(60,120,255,.6)) drop-shadow(0 0 3px rgba(150,190,255,.5));
   }
-  .script .l2 { display: block; margin-left: 70px; }
 
-  .tag { font-size: 38px; font-weight: 300; letter-spacing: .5px; margin-top: 12px; color: #e8eeff; }
+  .tag { font-size: 38px; font-weight: 300; letter-spacing: .5px; margin-top: 26px; color: #e8eeff; }
   .tag b { font-weight: 600; color: #6f9bff; text-shadow: 0 0 18px rgba(60,120,255,.9); }
 
-  .chart { position: relative; width: 860px; height: 250px; margin-top: 56px; overflow: visible; }
+  .chart { position: relative; width: 860px; height: 250px; margin-top: 50px; overflow: visible; }
 
-  .lead { font-size: 34px; font-weight: 500; margin-top: 48px; }
+  .lead { font-size: 34px; font-weight: 500; margin-top: 40px; }
   .lead em { font-style: normal; color: #6f9bff; text-shadow: 0 0 16px rgba(60,120,255,.7); }
   .body { font-size: 26px; font-weight: 300; line-height: 1.45; color: #c9d4f2; margin-top: 14px; max-width: 700px; }
 
-  .sign { position: absolute; bottom: 66px; left: 0; right: 0; font-size: 24px; font-weight: 300; color: #c9d4f2; }
-  .sign b { font-weight: 600; letter-spacing: 6px; color: #fff; margin-left: 8px; }
+  .sign { position: absolute; bottom: 64px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 16px;
+          font-size: 22px; font-weight: 300; color: #c9d4f2; }
+  .sign img { width: 190px; filter: drop-shadow(0 0 14px rgba(120,160,255,.35)); }
 </style>
 </head>
 <body>
@@ -72,9 +73,8 @@
   </svg>
 
   <div class="wrap">
-    <img class="logo" src="logo-albo.png" alt="ALBO Growth Partner">
-
-    <div class="script">¡Felices<span class="l2">Fiestas!</span></div>
+    <div class="kicker">2026<span>✦</span>2027</div>
+    <div class="title">¡Felices<br>fiestas!</div>
     <div class="tag">&amp; un <b>2027</b> para seguir creciendo</div>
 
     <!-- línea de crecimiento que termina en estrella navideña -->
@@ -106,7 +106,7 @@
     <div class="lead">Gracias por dejarnos ser <em>parte de tu crecimiento.</em></div>
     <div class="body">Fue un honor trabajar contigo este 2026. Que el próximo año nos encuentre logrando metas aún más grandes, juntos.</div>
 
-    <div class="sign">Con cariño, <b>EQUIPO ALBO</b></div>
+    <div class="sign">Con cariño,<img src="logo-albo.png" alt="ALBO Growth Partner"></div>
   </div>
 
 <script>
@@ -115,7 +115,7 @@
   const g = document.getElementById('dots');
   for (let i = 0; i < 140; i++) {
     const x = r() * 1080, y = r() * 1350, rad = 0.6 + r() * 2, op = 0.15 + r() * 0.5;
-    if (x > 170 && x < 910 && y > 80 && y < 1120) continue;
+    if (x > 170 && x < 910 && y > 80 && y < 1300) continue;
     const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', rad.toFixed(2)); c.setAttribute('opacity', op.toFixed(2));
     g.appendChild(c);
